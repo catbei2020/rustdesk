@@ -1011,6 +1011,7 @@ pub fn is_modifier(evt: &KeyEvent) -> bool {
 }
 
 pub fn check_software_update() {
+    return;
     if is_custom_client() {
         return;
     }
@@ -1129,7 +1130,9 @@ fn process_software_update_check_response(bytes: Bytes) -> ResultType<()> {
 // No need to check `danger_accept_invalid_cert` for now.
 // Because the url is always `https://api.rustdesk.com/version/latest`.
 #[tokio::main(flavor = "current_thread")]
+#[allow(unreachable_code)]
 pub async fn do_check_software_update() -> hbb_common::ResultType<()> {
+    return Ok(());
     let (request, url) =
         hbb_common::version_check_request(hbb_common::VER_TYPE_RUSTDESK_CLIENT.to_string());
     let proxy_conf = Config::get_socks();
