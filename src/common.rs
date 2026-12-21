@@ -1066,7 +1066,10 @@ pub fn is_modifier(evt: &KeyEvent) -> bool {
     }
 }
 
+#[allow(unreachable_code)]
 pub fn check_software_update() {
+    // Software update check disabled in this self-hosted build.
+    return;
     if is_custom_client() {
         return;
     }
